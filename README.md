@@ -1,6 +1,88 @@
-# Sprintwise · Agile resource scheduler
+# Sprintwise — Agile Resource Scheduler
 
-Plan a week of work, see which tasks need an owner and explore a proposed assignment before applying it. This browser app builds on our group capstone in Agile resource allocation.
+**Machine learning-assisted sprint planning and capacity-aware task allocation.**
+
+[![Live Demo](https://img.shields.io/badge/Live_Demo-Vercel-black?logo=vercel)](https://agile-resource-scheduler.vercel.app/)
+![Python](https://img.shields.io/badge/Python-3.11%2B-3776AB?logo=python&logoColor=white)
+![JavaScript](https://img.shields.io/badge/JavaScript-ES_Modules-F7DF1E?logo=javascript&logoColor=black)
+![scikit-learn](https://img.shields.io/badge/ML-Random_Forest-F7931E?logo=scikitlearn&logoColor=white)
+
+**[Launch Sprintwise](https://agile-resource-scheduler.vercel.app/)**
+
+## Overview
+
+Sprintwise helps Agile teams allocate tasks based on skills, priority, estimated effort and available capacity. It combines a Random Forest classifier with a constraint-aware scheduling heuristic in an interactive browser application, building on our group capstone in Agile resource allocation.
+
+Unlike a purely manual allocation workflow, Sprintwise proposes assignments, highlights unassigned work and lets planners review or override recommendations before committing changes.
+
+## Results at a glance
+
+| Metric | Bundled capstone experiment |
+| --- | ---: |
+| Tasks allocated | 148 / 150 |
+| Allocation coverage | 98.67% |
+| Team members | 20 |
+| Weekly sprints | 5 |
+| Synthetic task–person pairs | 1,500 |
+| Random Forest average precision | 0.9848 |
+
+Allocation coverage is not model accuracy. These results describe the bundled synthetic experiment, not measured production outcomes.
+
+## Key features
+
+- **Intelligent auto-assignment:** skill matching, priority ordering, capacity constraints and ML-assisted ranking.
+- **Human-in-the-loop planning:** preview recommendations, apply or discard proposed changes, and lock manual assignments.
+- **Multi-sprint planning:** manage weekly workloads and team availability.
+- **Resource insights:** identify skill gaps, unassigned tasks and weekly totals.
+- **Data portability:** export CSV reports and back up or restore editable workspaces with JSON.
+- **Browser-local operation:** no backend, API key or database required.
+
+## Architecture
+
+```mermaid
+flowchart TD
+    A[Synthetic allocation dataset] --> B[Python preprocessing and Random Forest training]
+    B --> C[Exported model and sample JSON]
+    C --> D[JavaScript scheduling engine]
+    E[Tasks, skills and capacity] --> D
+    D --> F[Assignment preview]
+    F --> G[Human review and manual overrides]
+    G --> H[Updated sprint plan and insights]
+    H --> I[CSV reports and JSON backups]
+```
+
+## Technology stack
+
+| Layer | Technologies |
+| --- | --- |
+| Machine learning | Python, scikit-learn, Random Forest |
+| Data processing | pandas, NumPy, CSV, JSON |
+| Frontend | HTML, CSS, JavaScript ES modules |
+| Scheduler and tests | JavaScript, Node.js |
+| Deployment | Vercel, static hosting |
+| Original capstone analysis | Jupyter Notebook, Tableau |
+
+## Repository structure
+
+```text
+Agile-resource-scheduler/
+├── site/
+│   ├── index.html          # Browser interface
+│   ├── style.css           # Application styling
+│   ├── app.mjs             # Workspace and UI logic
+│   ├── planner.mjs         # Scheduling engine
+│   ├── demo.mjs            # Demo data
+│   ├── model.json          # Exported Random Forest
+│   └── sample.json         # Capstone sample
+├── tests/                  # Automated tests
+├── allocate.mjs            # Command-line allocation
+├── agile_task_allocation_dataset.csv
+├── taskresourceallocationusingrandomforest.py
+├── TaskResourceAllocationUsingRandomForest.ipynb
+├── requirements.txt
+├── vercel.json
+└── README.md
+```
 
 ## Try the planner
 
@@ -12,7 +94,14 @@ Plan a week of work, see which tasks need an owner and explore a proposed assign
 
 The planner saves edits to this browser only. Undo covers one change until reload. Export a backup before clearing site data or changing devices. There is no login, server-side storage or real-time team sync.
 
-## Run and deploy
+## Installation and deployment
+
+Clone the repository first:
+
+```sh
+git clone https://github.com/Arijitcodes067/Agile-resource-scheduler.git
+cd Agile-resource-scheduler
+```
 
 The static app includes its trained model and sample. No Python environment, database, API keys or package installation is required to serve it.
 
@@ -64,3 +153,11 @@ The CSV contains 1,500 synthetic task–person pairs. The classifier estimates t
 | Random Forest | 0.9848 |
 
 These numbers measure agreement with synthetic labels. They do not establish employee performance, time savings or the quality of real sprint outcomes. The final forest is refitted on all pairs and exported as decision trees for local inference. New tasks are compared with the entire current team, including combinations absent from the training CSV.
+
+## Project background
+
+Developed from a group capstone exploring machine learning for Agile resource allocation. The original [report](Resource_Allocation_And_Scheduling_Final.doc), [notebook](TaskResourceAllocationUsingRandomForest.ipynb) and [Tableau extract](Task_Allocation%20%28Task_Allocation_Dashboard%29.hyper) are retained for reference.
+
+## Future enhancements
+
+Potential extensions include dependency-aware scheduling, multi-user collaboration, calendar integration and validation against real-world sprint data.
