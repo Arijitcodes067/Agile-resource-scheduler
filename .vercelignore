@@ -1,0 +1,6 @@
+*.doc
+*.ipynb
+*.hyper
+*.csv
+*.py
+requirements.txt
