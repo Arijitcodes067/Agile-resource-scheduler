@@ -1,0 +1,7 @@
+.venv/
+__pycache__/
+*.pyc
+optimal_allocations.csv
+.vercel/
+.DS_Store
+node_modules/
